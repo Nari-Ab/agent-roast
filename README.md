@@ -69,6 +69,9 @@ jobs:
         with: { comment: true }      # one comment, updated on every push; add `advisory: true` to try it without failing PRs
 ```
 
+Exit status matters: `0` means no new blocking finding, `1` means a blocking finding, and `2` means the review could not
+complete. Treat `2` as a failed check too; an incomplete scan is never a clean review. See [all exit codes](docs/reference.md#exit-codes).
+
 Also: `npx agent-roast review --base origin/main` in any CI, `npx agent-roast init --hook` or the
 [pre-commit framework](docs/integrations.md#the-pre-commit-framework) for the next commit, and SARIF output for code scanning.
 Policy is read from the **base** branch, so a pull request cannot switch off the rules that review it. Before you decide,
