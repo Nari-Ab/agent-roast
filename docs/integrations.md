@@ -289,6 +289,9 @@ jobs:
           comment: true     # one comment, updated on every push; silent when there is nothing to say
 ```
 
+The example uses version tags for readability. If your repository requires immutable CI dependencies, pin each `uses:` reference
+to a reviewed full commit SHA and update it deliberately; tags can move.
+
 `npx agent-roast init --ci` writes a starting workflow. Inputs:
 
 | Input | Default | Meaning |
