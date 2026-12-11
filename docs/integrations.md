@@ -303,6 +303,8 @@ to a reviewed full commit SHA and update it deliberately; tags can move.
 | `mode` | `review` | `review` (full before/after) or `audit` (the older added-lines audit). |
 | `base`, `head` | the pull request | Override the compared commits. |
 
+If you leave `comment` off, omit `pull-requests: write`; the review itself only needs `contents: read`. Grant write access only when you want the Action to post or update a pull request comment.
+
 Outputs: `passed`, `infractions-count`, `has-supported-changes`, `complete`, `existing-count`, `removed-count`.
 
 The Action installs a pinned package in a temporary directory outside your checkout (with `--ignore-scripts`, so a hostile
