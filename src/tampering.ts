@@ -1446,8 +1446,8 @@ export function gatingCalls(file: string, text: string): string[] {
     if (indent <= indentOf(lines[job])) return;
     if (!properties.has(job)) properties.set(job, indent);
     if (indent !== properties.get(job)) return;
-    const match = /^[ \t]*uses:[ \t]*(["']?)[.$]\/(\.github\/workflows\/[\w.-]+\.ya?ml)\1[ \t]*(?:#.*)?$/.exec(line);
-    if (match) calls.push(match[2]);
+    const match = /^[ \t]*(["']?)uses\1[ \t]*:[ \t]*(["']?)[.$]\/(\.github\/workflows\/[\w.-]+\.ya?ml)\2[ \t]*(?:#.*)?$/.exec(line);
+    if (match) calls.push(match[3]);
   });
   return calls;
 }

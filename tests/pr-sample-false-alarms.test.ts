@@ -33,6 +33,13 @@ describe("a workflow called through GitHub's self-repository reference", () => {
     const workflow = "on:\n  push:\njobs:\n  checks:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: $/.github/workflows/shared.yml\n      - run: |\n          uses: $/.github/workflows/shared.yml\n";
     expect(lostCalls(".github/workflows/main.yml", caller("./.github/workflows/shared.yml"), workflow)).toEqual([".github/workflows/shared.yml"]);
   });
+
+  it("recognizes quoted uses keys in a reusable-workflow job", () => {
+    for (const key of ['"uses"', "'uses'"]) {
+      const quoted = "on:\n  push:\njobs:\n  checks:\n    " + key + ": $/.github/workflows/shared.yml\n";
+      expect(lostCalls(".github/workflows/main.yml", caller("./.github/workflows/shared.yml"), quoted)).toEqual([]);
+    }
+  });
 });
 
 describe("an assertion about how a spy of a mocked module was called", () => {
