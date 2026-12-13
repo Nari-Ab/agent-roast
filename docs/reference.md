@@ -7,11 +7,11 @@ into an agent, a Git hook or CI see [integrations.md](integrations.md).
 
 | Command | What it does |
 | --- | --- |
-| `agent-roast` | Reviews everything **not committed yet** against `HEAD`. On a clean tree it replays your recent commits instead, so a first run still says something. |
+| `agent-roast` | Reviews uncommitted changes against `HEAD`. On a clean tree, terminal output shows a replay of recent commits. |
 | `agent-roast demo` | A scripted example in a temporary repository. Nothing of yours is read. |
 | `agent-roast review --base <ref>` | A pull request: the full changed files at the merge-base and at `--head` (default `HEAD`). Only new findings fail. |
 | `agent-roast review --staged` | The next commit: `HEAD` against the index. Also `agent-roast --staged`. |
-| `agent-roast review --worktree` | The same as the bare command, for scripts: `HEAD` against staged, unstaged and untracked files. |
+| `agent-roast review --worktree` | Compares `HEAD` with staged, unstaged and non-ignored untracked files. On a clean tree it reports an empty review. |
 | `agent-roast replay [--last <n>]` | Each of your last commits (default 50) reviewed on its own against its parent, as a pull-request check would have seen it. Never fails because of a finding. |
 | `agent-roast check` | Everything that is true of the code you have now, not only what changed. Takes a baseline. |
 | `agent-roast explain <rule>` | What a rule means, why it matters and what to do. |
@@ -21,9 +21,12 @@ into an agent, a Git hook or CI see [integrations.md](integrations.md).
 | `agent-roast audit` | The original report: a score for the shortcuts a repository's history adds (`--all`, `--since`, `--verbose`, `--fail-under`). |
 | `agent-roast badge` | A badge for that score (SVG, Markdown or Shields JSON). |
 
-Options shared by the reviews: `--format terminal|json|github|markdown|sarif` (`--json` for `json`), `--fail-on <rules>` (the
-rules that fail the run), `--advisory` (report everything, fail on nothing; the same as an empty `--fail-on`, but portable to
-Windows shells), `--ignore-exceptions`.
+Use `agent-roast review --worktree --format json` in scripts that expect a worktree report, including on a clean checkout.
+
+Options shared by the reviews include `--format terminal|json|github|markdown|sarif` (`--json` for `json`),
+`--fail-on <rules>` (the rules that fail the run), `--advisory`, and `--ignore-exceptions`. `--advisory` is the portable
+equivalent of an empty `--fail-on` value. It reports findings without blocking. Invalid configuration, Git errors and incomplete
+scans still fail in advisory mode.
 
 ### Exit codes
 
