@@ -97,29 +97,31 @@ file must be a regular UTF-8 file of at most 64 KiB.
 Some skipped integrations or abstract stubs are intentional. Accept one exact finding without switching the rule off or
 ignoring its file:
 
-1. Run `agent-roast check --format json` and note the finding's `fingerprint` (rule, relative filename and trimmed snippet).
+1. Rerun the command that reported the finding with `--format json` and copy its `fingerprint`. For a PR, use the same base
+   and head as CI, for example `agent-roast review --base origin/main --format json`. Rules that compare two versions, such
+   as `assertion-weakened`, need `review`. Use `agent-roast check --format json` for findings from a whole-tree scan.
 2. Add a reviewed entry to the root `.agentroastrc.json` with the fingerprint, the **total** allowed count, a reason and an
-   expiry date:
+   expiry date. For a PR, land the exception in the base branch separately and refresh the local base ref before rerunning
+   the review. For staged and working-tree reviews, the exception must be present in `HEAD`.
 
-```json
-{
-  "exceptions": [
-    {
-      "fingerprint": "f4d1212234f00381d0eaed359e3229fe4ff47388affc9eac0d0d89daffea13d6",
-      "count": 1,
-      "reason": "Integration sandbox unavailable; restore under ENG-42",
-      "expires": "2026-11-15"
-    }
-  ]
-}
-```
+   ```json
+   {
+     "exceptions": [
+       {
+         "fingerprint": "f4d1212234f00381d0eaed359e3229fe4ff47388affc9eac0d0d89daffea13d6",
+         "count": 1,
+         "reason": "Integration sandbox unavailable; restore under ENG-42",
+         "expires": "2026-11-15"
+       }
+     ]
+   }
+   ```
 
-3. Run the check again. Accepted findings stay visible with their reason and date; an extra identical occurrence still blocks;
-   an expired exception stops applying (the specified day is included, in UTC).
+3. Rerun the same command. Accepted findings stay visible with their reason and date. Occurrences beyond the allowed count
+   are reported normally. An expired exception stops applying after the specified day (UTC).
 
-The example fingerprint is for `it.skip('temporary');` in `auth.test.ts`; copy the fingerprint from **your** report. For
-committed, staged and working-tree reviews the allowance must already exist in the trusted base policy, so a change cannot
-approve itself. `--ignore-exceptions` shows accepted findings again. SARIF keeps accepted records with `suppressions`.
+The example fingerprint is for `it.skip('temporary');` in `auth.test.ts`. Use your own fingerprint and expiry date.
+`--ignore-exceptions` shows accepted findings again. SARIF keeps accepted records with `suppressions`.
 
 ## Adopting it on an existing project
 
