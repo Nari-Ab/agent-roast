@@ -233,11 +233,15 @@ A tool only helps when the agent calls it. The server tells the agent to call `r
 ## Git hooks
 
 ```bash
-npx agent-roast init --hook        # writes .git/hooks/pre-commit, keeps an existing one
+npx agent-roast init --hook        # installs a pre-commit hook in Git's default hook directory
 ```
 
 The hook runs `agent-roast --staged`: it compares the full source at `HEAD` with the index, so a change that is staged but
 looks different in the working tree is still the one that is checked.
+
+If `init --hook` reports an existing hook or a custom hooks directory outside Git's metadata directory, add
+`npx agent-roast review --staged` to your existing hook or hook manager. Check the active hooks directory with
+`git rev-parse --git-path hooks` from the repository root.
 
 ### The pre-commit framework
 
