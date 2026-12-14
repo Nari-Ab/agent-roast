@@ -17,7 +17,7 @@ into an agent, a Git hook or CI see [integrations.md](integrations.md).
 | `agent-roast explain <rule>` | What a rule means, why it matters and what to do. |
 | `agent-roast hook <run\|install\|uninstall\|status\|pause\|resume>` | Guard a coding agent; `--advisory` only warns and never sends the agent back. See [integrations](integrations.md#the-agent-hook). |
 | `agent-roast mcp [--root <dir>]` | Run as a read-only MCP server over stdio, with tools to review uncommitted changes or a commit range. See [integrations](integrations.md#mcp-server). |
-| `agent-roast init [--ci] [--hook]` | Writes `.agentroastrc.json`, a GitHub workflow and a Git pre-commit hook. Existing files are kept. |
+| `agent-roast init [--ci] [--hook]` | Creates `.agentroastrc.json`. Add `--ci` to generate a GitHub workflow or `--hook` to install a Git pre-commit hook. Existing files are kept. |
 | `agent-roast audit` | The original report: a score for the shortcuts a repository's history adds (`--all`, `--since`, `--verbose`, `--fail-under`). |
 | `agent-roast badge` | A badge for that score (SVG, Markdown or Shields JSON). |
 
