@@ -311,8 +311,19 @@ The Action installs a pinned package in a temporary directory outside your check
 `.npmrc` in the pull request is not read), reads Git objects only, and refuses `pull_request_target`. The review uses the policy
 from the **base** commit, so a pull request cannot loosen its own rules. For a trial, start with `advisory: true`.
 
-**SARIF** for GitHub code scanning: `agent-roast review --base origin/main --format sarif > agent-roast.sarif`, then upload it
-with `github/codeql-action/upload-sarif`. Source snippets are left out of SARIF.
+To publish findings to GitHub code scanning without blocking on them, generate a SARIF report in a `run` step:
+
+```bash
+agent-roast review --base origin/main --advisory --format sarif > agent-roast.sarif
+```
+
+Upload the file with `github/codeql-action/upload-sarif` in a separate step. The upload needs code scanning and
+`security-events: write`. See [GitHub's SARIF upload guide](https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file).
+Source snippets are left out of SARIF.
+
+If the review must also block on findings, omit `--advisory` and give the generating step `id: roast`. Set the upload step's
+`if` to `${{ !cancelled() && steps.roast.outputs.complete == 'true' }}`. This uploads a completed report even if findings
+made the review step fail with exit code 1, and skips the upload when the scan was incomplete.
 
 ## Other CI
 
