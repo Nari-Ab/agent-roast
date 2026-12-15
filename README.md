@@ -176,6 +176,9 @@ configuration, exceptions, baselines, limits) · [Comparison](docs/comparison.md
 
 [MCP server setup](docs/integrations.md#mcp-server) · [![MCPRush scan grade for the Agent Roast MCP server](https://mcprush.com/badge/agent-roast-mcp/score.svg)](https://mcprush.com/nari-ab/agent-roast-mcp)
 
+For help setting up Agent Roast or understanding a finding, ask in
+[GitHub Discussions Q&A](https://github.com/Nari-Ab/agent-roast/discussions/categories/q-a).
+
 Found a finding that was wrong, or a shortcut it missed? That is the most useful report there is:
 [open an issue](https://github.com/Nari-Ab/agent-roast/issues/new/choose).
 
