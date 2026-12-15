@@ -125,16 +125,22 @@ The example fingerprint is for `it.skip('temporary');` in `auth.test.ts`. Use yo
 
 ## Adopting it on an existing project
 
-A **baseline** accepts the findings present today so that only new ones fail. It does not fix anything.
+A **baseline** lets you adopt `check` on an existing project by recording its current findings. When you pass the saved
+file to `check --baseline`, blocking findings outside the baseline still cause exit 1. Pull request, staged and worktree
+reviews compare versions to identify new findings. Use [precise exceptions](#precise-exceptions) to accept a specific finding
+in those reviews.
 
 ```bash
 npx agent-roast check --write-baseline .agentroast-baseline.json   # refuses to overwrite
 npx agent-roast check --baseline .agentroast-baseline.json
 ```
 
+`--write-baseline` exits 0 when it saves the file, even if the scan found blocking issues. It exits 2 when the scan is
+incomplete or the destination already exists.
+
 Fingerprints use the rule, the relative filename and the snippet, not the line number, so adding clean code above a finding
 does not break it. Counts keep a second identical shortcut new. A baseline stores hashes and counts, not source. Treat a baseline
-change as a policy change in review, and do not regenerate it silently in CI. An incomplete scan cannot write a baseline.
+change as a policy change in review, and do not regenerate it silently in CI.
 
 `check` scans tracked and non-ignored untracked files of the repository, applies its root config, skips generated directories
 (`node_modules`, `dist`, `build`, `vendor`, minified files) and does not recurse into submodules. A supported file that is binary,
